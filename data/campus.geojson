@@ -1,0 +1,153 @@
+{
+  "type": "FeatureCollection",
+  "name": "campus_demo",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bldg_library",
+        "feature_type": "building",
+        "name": "Library",
+        "building_type": "academic",
+        "floors": 4,
+        "wheelchair_accessible": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[0, 0], [0, 60], [80, 60], [80, 0], [0, 0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bldg_science",
+        "feature_type": "building",
+        "name": "Science Lab",
+        "building_type": "academic",
+        "floors": 5,
+        "wheelchair_accessible": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[120, 0], [120, 70], [210, 70], [210, 0], [120, 0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bldg_union",
+        "feature_type": "building",
+        "name": "Student Union",
+        "building_type": "student_services",
+        "floors": 2,
+        "wheelchair_accessible": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[40, 100], [40, 170], [150, 170], [150, 100], [40, 100]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ent_library_n",
+        "feature_type": "entrance",
+        "name": "Library North Entrance",
+        "building_name": "Library",
+        "accessible": true,
+        "curb_cut": true
+      },
+      "geometry": { "type": "Point", "coordinates": [40, 60] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ent_library_s",
+        "feature_type": "entrance",
+        "name": "Library South Entrance",
+        "building_name": "Library",
+        "accessible": false,
+        "curb_cut": false
+      },
+      "geometry": { "type": "Point", "coordinates": [40, 0] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ent_science_w",
+        "feature_type": "entrance",
+        "name": "Science Lab West Entrance",
+        "building_name": "Science Lab",
+        "accessible": true,
+        "curb_cut": true
+      },
+      "geometry": { "type": "Point", "coordinates": [120, 35] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ent_science_e",
+        "feature_type": "entrance",
+        "name": "Science Lab East Entrance",
+        "building_name": "Science Lab",
+        "accessible": false,
+        "curb_cut": false
+      },
+      "geometry": { "type": "Point", "coordinates": [210, 35] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ent_union_s",
+        "feature_type": "entrance",
+        "name": "Student Union South Entrance",
+        "building_name": "Student Union",
+        "accessible": true,
+        "curb_cut": true
+      },
+      "geometry": { "type": "Point", "coordinates": [95, 100] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "path_lib_union",
+        "feature_type": "path",
+        "name": "Main Walkway A",
+        "surface": "paved",
+        "width_m": 2.5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[40, 60], [60, 90], [95, 100]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "path_union_science",
+        "feature_type": "path",
+        "name": "Main Walkway B",
+        "surface": "paved",
+        "width_m": 2.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[95, 100], [120, 70], [120, 35]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "path_shortcut",
+        "feature_type": "path",
+        "name": "Grass Shortcut",
+        "surface": "grass",
+        "width_m": 1.2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[40, 60], [120, 35]]
+      }
+    }
+  ]
+}

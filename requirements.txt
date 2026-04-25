@@ -1,0 +1,4 @@
+mcp
+geopandas
+shapely
+pyogrio

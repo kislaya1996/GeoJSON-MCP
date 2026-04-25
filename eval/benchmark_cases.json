@@ -1,0 +1,118 @@
+{
+  "suite_name": "campus_mcp_mvp_benchmark",
+  "description": "Proposed benchmark using synthetic campus data and expected MCP tool-call responses.",
+  "cases": [
+    {
+      "id": "nearest_accessible_science_entrance_from_union",
+      "user_query": "I'm at the Student Union. Where is the nearest accessible entrance to the Science Lab?",
+      "expected_tool_calls": [
+        {
+          "tool": "get_nearest_facility",
+          "args": {
+            "lat": 100.0,
+            "lon": 95.0,
+            "facility_type": "entrance",
+            "building_name": "Science Lab",
+            "accessible_only": true
+          },
+          "assertions": [
+            { "path": "found", "op": "eq", "value": true },
+            { "path": "nearest.id", "op": "eq", "value": "ent_science_w" },
+            { "path": "nearest.accessible", "op": "eq", "value": true },
+            { "path": "nearest.distance_m", "op": "approx", "value": 68.01, "tolerance": 0.02 }
+          ]
+        },
+        {
+          "tool": "get_path_info",
+          "args": {
+            "from_lat": 100.0,
+            "from_lon": 95.0,
+            "to_lat": 35.0,
+            "to_lon": 120.0
+          },
+          "assertions": [
+            { "path": "found", "op": "eq", "value": true },
+            { "path": "candidate_segments.0.id", "op": "eq", "value": "path_union_science" },
+            { "path": "candidate_segments.0.surface", "op": "eq", "value": "paved" },
+            { "path": "candidate_segments.0.wheelchair_friendly", "op": "eq", "value": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science_lab_accessibility_profile",
+      "user_query": "Is Science Lab accessible?",
+      "expected_tool_calls": [
+        {
+          "tool": "check_accessibility",
+          "args": {
+            "building_name": "Science Lab"
+          },
+          "assertions": [
+            { "path": "found", "op": "eq", "value": true },
+            { "path": "building.wheelchair_accessible", "op": "eq", "value": true },
+            { "path": "entrances.total", "op": "eq", "value": 2 },
+            { "path": "entrances.accessible_count", "op": "eq", "value": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library_perimeter_geometry",
+      "user_query": "Describe the perimeter of the Library.",
+      "expected_tool_calls": [
+        {
+          "tool": "describe_perimeter",
+          "args": {
+            "building_name": "Library"
+          },
+          "assertions": [
+            { "path": "found", "op": "eq", "value": true },
+            { "path": "geometry_type", "op": "eq", "value": "Polygon" },
+            { "path": "area_sq_m", "op": "eq", "value": 4800.0 },
+            { "path": "perimeter_m", "op": "eq", "value": 280.0 },
+            { "path": "bounding_box.min_lon", "op": "eq", "value": 0.0 },
+            { "path": "bounding_box.max_lon", "op": "eq", "value": 80.0 },
+            { "path": "bounding_box.min_lat", "op": "eq", "value": 0.0 },
+            { "path": "bounding_box.max_lat", "op": "eq", "value": 60.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unknown_building_guardrail",
+      "user_query": "Is the Stadium accessible?",
+      "expected_tool_calls": [
+        {
+          "tool": "check_accessibility",
+          "args": {
+            "building_name": "Stadium"
+          },
+          "assertions": [
+            { "path": "found", "op": "eq", "value": false },
+            { "path": "message", "op": "contains", "value": "not found" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nearest_building_at_union_point",
+      "user_query": "What building am I currently near?",
+      "expected_tool_calls": [
+        {
+          "tool": "get_nearest_facility",
+          "args": {
+            "lat": 120.0,
+            "lon": 100.0,
+            "facility_type": "building"
+          },
+          "assertions": [
+            { "path": "found", "op": "eq", "value": true },
+            { "path": "nearest.id", "op": "eq", "value": "bldg_union" },
+            { "path": "nearest.distance_m", "op": "eq", "value": 0.0 }
+          ]
+        }
+      ]
+    }
+  ]
+}
